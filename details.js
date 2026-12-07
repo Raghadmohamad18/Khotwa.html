@@ -115,6 +115,13 @@ import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-
 const params = new URLSearchParams(window.location.search);
 const coachId = params.get("id");
 const demoCoach = data[coachId] || Object.values(data).find(coach => coach.name === coachId) || null;
+function setAddress(text) {
+  const row = document.getElementById("addressRow");
+  const val = document.getElementById("address");
+  if (!row || !val) return;
+  val.textContent = text || "";
+  row.style.display = text ? "flex" : "none";
+}
 function displayDemoCoach(coach) {
   document.getElementById("name").textContent = coach.name;
   document.getElementById("sport").textContent = coach.sport;
@@ -123,7 +130,7 @@ function displayDemoCoach(coach) {
   document.getElementById("price").textContent = coach.price;
   document.getElementById("about").textContent = coach.about;
   document.getElementById("certs").innerHTML = coach.certs.map(c => `<li>${c}</li>`).join("");
-  document.getElementById("places").innerHTML = coach.trainingPlaces.map(p => `<a href="${p}" target="_blank">مكان التدريب</a>`).join("");}
+  setAddress(coach.area || "");}
 async function displayFirebaseCoach(coachId) {
   const coachSnap = await getDoc(doc(db, "coaches", coachId));
   if (!coachSnap.exists()) {
@@ -134,12 +141,11 @@ async function displayFirebaseCoach(coachId) {
   document.getElementById("sport").textContent = coach.specialization || "";
   document.getElementById("img").src = coach.imageUrl || "";
   document.getElementById("area").textContent = coach.area || "";
-  document.getElementById("price").textContent = (coach.price || "") + " EGP / " + (coach.priceType === "monthly" ? "Month" : "Session");
+  document.getElementById("price").textContent = (coach.price || "") + " جنيه / " + (coach.priceType === "monthly" ? "الشهر" : "الحصة");
   document.getElementById("about").textContent = coach.about || "";
+  setAddress(coach.trainingAddress || "");
   const certs = document.getElementById("certs");
-  const places = document.getElementById("places");
   certs.innerHTML = "";
-  places.innerHTML = "";
   (coach.certs || []).forEach(url => {
     const li = document.createElement("li");
     const img = document.createElement("img");
@@ -147,12 +153,6 @@ async function displayFirebaseCoach(coachId) {
     img.style.width = "150px";
     li.appendChild(img);
     certs.appendChild(li);
-  });
-  (coach.trainingPlaces || []).forEach(url => {
-    const img = document.createElement("img");
-    img.src = url;
-    img.style.width = "150px";
-    places.appendChild(img);
   });
 }
 async function loadCoachDetails() {
