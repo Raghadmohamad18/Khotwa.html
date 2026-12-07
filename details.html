@@ -122,6 +122,23 @@
         line-height: 2;
         margin: 0 0 10px;
       }
+      .place-btn {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+        background: #C62828;
+        color: #fff;
+        text-decoration: none;
+        padding: 14px;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.6;
+      }
+      .place-btn:active {
+        background: #a51f1f;
+      }
       .details-page .card ul#certs {
         list-style: none;
         padding: 0;
@@ -173,10 +190,9 @@
           <span class="label">السعر</span>
           <span class="value" id="price" dir="auto"></span>
         </div>
-        <div class="info-row" id="addressRow">
-          <span class="label">عنوان التدريب</span>
-          <span class="value" id="address" dir="auto"></span>
-        </div>
+      </div>
+      <div class="box" id="placeRow" style="display: none">
+        <a id="placeBtn" class="place-btn" href="#" target="_blank" rel="noopener">مكان التدريب</a>
       </div>
       <div class="box">
         <p id="about"></p>
