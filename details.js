@@ -115,12 +115,17 @@ import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-
 const params = new URLSearchParams(window.location.search);
 const coachId = params.get("id");
 const demoCoach = data[coachId] || Object.values(data).find(coach => coach.name === coachId) || null;
-function setAddress(text) {
-  const row = document.getElementById("addressRow");
-  const val = document.getElementById("address");
-  if (!row || !val) return;
-  val.textContent = text || "";
-  row.style.display = text ? "flex" : "none";
+function setPlace(link) {
+  const row = document.getElementById("placeRow");
+  const btn = document.getElementById("placeBtn");
+  if (!row || !btn) return;
+  const url = String(link || "").trim();
+  if (!url) {
+    row.style.display = "none";
+    return;
+  }
+  btn.href = url;
+  row.style.display = "block";
 }
 function displayDemoCoach(coach) {
   document.getElementById("name").textContent = coach.name;
@@ -130,7 +135,7 @@ function displayDemoCoach(coach) {
   document.getElementById("price").textContent = coach.price;
   document.getElementById("about").textContent = coach.about;
   document.getElementById("certs").innerHTML = coach.certs.map(c => `<li>${c}</li>`).join("");
-  setAddress(coach.area || "");}
+  setPlace((coach.trainingPlaces && coach.trainingPlaces[0]) || "");}
 async function displayFirebaseCoach(coachId) {
   const coachSnap = await getDoc(doc(db, "coaches", coachId));
   if (!coachSnap.exists()) {
@@ -143,7 +148,7 @@ async function displayFirebaseCoach(coachId) {
   document.getElementById("area").textContent = coach.area || "";
   document.getElementById("price").textContent = (coach.price || "") + " جنيه / " + (coach.priceType === "monthly" ? "الشهر" : "الحصة");
   document.getElementById("about").textContent = coach.about || "";
-  setAddress(coach.trainingAddress || "");
+  setPlace(coach.trainingPlaceUrl || (coach.trainingPlaces && coach.trainingPlaces[0]) || "");
   const certs = document.getElementById("certs");
   certs.innerHTML = "";
   (coach.certs || []).forEach(url => {
