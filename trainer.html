@@ -63,11 +63,6 @@
           </select>
           <label id="areaLabel">منطقة التدريب</label>
           <input type="text" id="area" placeholder="يمكن كتابة المنطقة او اونلاين" required />
-          <label>لينك مكان التدريب (جوجل مابس)</label>
-          <input type="url" id="trainingPlaceUrl" placeholder="https://maps.app.goo.gl/...">
-          <small style="display:block;color:#9ca3af;font-size:12px;margin:4px 0 10px">  
-                    افتح جوجل مابس ← اختار المكان ← مشاركة ← نسخ الرابط، والصقه هنا
-          </small>
           <label>رقم الهاتف</label>
           <input type="tel" id="phone" placeholder="01XXXXXXXXX" required />
           <label>طريقة الدفع</label>
@@ -83,6 +78,11 @@
           <input type="url" id="photo" placeholder="https://drive.google.com/file/d/..." />
           <label>لينكات شهادات المدرب (كل لينك في سطر)</label>
           <textarea id="certificates" rows="3" placeholder="لينك في كل سطر"></textarea>
+          <label>لينك مكان التدريب (جوجل مابس) - اختياري</label>
+          <input type="url" id="trainingPlaceUrl" placeholder="https://maps.app.goo.gl/..." />
+          <small style="display:block;color:#9ca3af;font-size:12px;margin:4px 0 10px">
+            افتحي جوجل مابس ← اختاري المكان ← مشاركة ← نسخ الرابط، والصقيه هنا
+          </small>
           <button type="submit">سجل</button>
         </form>
       </div>
@@ -170,8 +170,8 @@
             throw new Error("من فضلك أكمل البيانات المطلوبة");
           }
           const mapsLink = /^https?:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)/i;
-          if (!trainingPlaceUrl || !mapsLink.test(trainingPlaceUrl)) {
-            throw new Error("لينك مكان التدريب لازم يكون لينك جوجل مابس (maps)");
+          if (trainingPlaceUrl && !mapsLink.test(trainingPlaceUrl)) {
+            throw new Error("لينك مكان التدريب لازم يكون لينك جوجل مابس (maps)، أو سيبه فاضي");
           }
           const result = await createUserWithEmailAndPassword(auth, email, password);
           createdUser = result.user;
