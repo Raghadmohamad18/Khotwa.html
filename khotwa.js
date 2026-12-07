@@ -96,15 +96,15 @@ async function loadFirebaseCoaches() {
       if (container) {
         container.innerHTML += `
           <div class="trainer coach-card" data-governorate="${coach.governorate || ""}" data-area="${coach.area || ""}">
-            <img src="${coach.imageUrl || 'https://placehold.co/300x200'}" alt="Coach Photo">
+            <img src="${coach.imageUrl || 'https://placehold.co/300x200'}" alt="صورة المدرب">
             <h3>${coach.fullName || ""}</h3>
             <h3>${coach.specialization || ""}</h3>
             <p>${coach.about || ""}</p>
             <p>المحافظة: ${coach.governorate || "غير محدد"}</p>
             <p>المنطقة: ${coach.area || "غير محدد"}</p>
             ${coach.priceType === "monthly"
-              ? `<p class="price">${coach.price || 0} EGP / Month</p>`
-              : `<p class="price">${coach.price || 0} EGP / Session</p>`}
+              ? `<p class="price">${coach.price || 0} جنيه / الشهر</p>`
+              : `<p class="price">${coach.price || 0} جنيه / الحصة</p>`}
             <button onclick="BookingFirebase('${doc.id}')">الحجز مع المدرب</button>
             <button onclick="DetailsFirebase('${doc.id}')">عرض المزيد</button>
           </div>`;
