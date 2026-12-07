@@ -8,7 +8,7 @@
   </head>
   <body class="trainer-page">
       <div class="form-box">
-        <h2><mark>بيانات عن المدرب</mark></h2> 
+        <h2><mark>بيانات عن المدرب</mark></h2>
         <form id="coachForm">
           <label>الاسم كامل</label>
           <input type="text" id="fullName" placeholder="ادخله هنا" required />
@@ -78,8 +78,8 @@
           <input type="url" id="photo" placeholder="https://drive.google.com/file/d/..." />
           <label>لينكات شهادات المدرب (كل لينك في سطر)</label>
           <textarea id="certificates" rows="3" placeholder="لينك في كل سطر"></textarea>
-          <label>لينكات مكان التدريب (كل لينك في سطر)</label>
-          <textarea id="trainingPlaces" rows="3" placeholder="لينك في كل سطر"></textarea>
+          <label>عنوان التدريب</label>
+          <input type="text" id="trainingAddress" placeholder="مثال: ٥ شارع سعد زغلول - محطة الرمل - الإسكندرية" />
           <button type="submit">سجل</button>
         </form>
       </div>
@@ -150,7 +150,7 @@
           const about = document.getElementById("about").value.trim();
           const photoLink = document.getElementById("photo").value.trim();
           const certLinks = document.getElementById("certificates").value;
-          const placeLinks = document.getElementById("trainingPlaces").value;
+          const trainingAddress = document.getElementById("trainingAddress").value.trim();
           if (password !== confirmPassword) {
             throw new Error("كلمتا المرور غير متطابقتين");
           }
@@ -171,7 +171,6 @@
           const uid = createdUser.uid;
           const imageUrl = driveUrl(photoLink);
           const certs = driveList(certLinks);
-          const trainingPlaces = driveList(placeLinks);
           const coachData = {
             uid,
             fullName,
@@ -184,7 +183,7 @@
             about,
             imageUrl,
             certs,
-            trainingPlaces,
+            trainingAddress,
             createdAt: serverTimestamp()
           };
           const batch = writeBatch(db);
