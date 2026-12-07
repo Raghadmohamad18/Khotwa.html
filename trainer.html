@@ -63,6 +63,11 @@
           </select>
           <label id="areaLabel">منطقة التدريب</label>
           <input type="text" id="area" placeholder="يمكن كتابة المنطقة او اونلاين" required />
+          <label>لينك مكان التدريب (جوجل مابس)</label>
+          <input type="url" id="trainingPlaceUrl" placeholder="https://maps.app.goo.gl/...">
+          <small style="display:block;color:#9ca3af;font-size:12px;margin:4px 0 10px">  
+                    افتح جوجل مابس ← اختار المكان ← مشاركة ← نسخ الرابط، والصقه هنا
+          </small>
           <label>رقم الهاتف</label>
           <input type="tel" id="phone" placeholder="01XXXXXXXXX" required />
           <label>طريقة الدفع</label>
@@ -78,8 +83,6 @@
           <input type="url" id="photo" placeholder="https://drive.google.com/file/d/..." />
           <label>لينكات شهادات المدرب (كل لينك في سطر)</label>
           <textarea id="certificates" rows="3" placeholder="لينك في كل سطر"></textarea>
-          <label>عنوان التدريب</label>
-          <input type="text" id="trainingAddress" placeholder="مثال: ٥ شارع سعد زغلول - محطة الرمل - الإسكندرية" />
           <button type="submit">سجل</button>
         </form>
       </div>
@@ -150,7 +153,7 @@
           const about = document.getElementById("about").value.trim();
           const photoLink = document.getElementById("photo").value.trim();
           const certLinks = document.getElementById("certificates").value;
-          const trainingAddress = document.getElementById("trainingAddress").value.trim();
+          const trainingPlaceUrl = document.getElementById("trainingPlaceUrl").value.trim();
           if (password !== confirmPassword) {
             throw new Error("كلمتا المرور غير متطابقتين");
           }
@@ -165,6 +168,10 @@
           }
           if (!priceType || !category || !governorate || !area) {
             throw new Error("من فضلك أكمل البيانات المطلوبة");
+          }
+          const mapsLink = /^https?:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)/i;
+          if (!trainingPlaceUrl || !mapsLink.test(trainingPlaceUrl)) {
+            throw new Error("لينك مكان التدريب لازم يكون لينك جوجل مابس (maps)");
           }
           const result = await createUserWithEmailAndPassword(auth, email, password);
           createdUser = result.user;
@@ -183,7 +190,7 @@
             about,
             imageUrl,
             certs,
-            trainingAddress,
+            trainingPlaceUrl,
             createdAt: serverTimestamp()
           };
           const batch = writeBatch(db);
